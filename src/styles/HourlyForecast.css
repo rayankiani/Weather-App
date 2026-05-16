@@ -1,0 +1,157 @@
+.hourly-forecast-section {
+  animation: fadeInUp 0.8s ease 0.3s both;
+}
+
+.hourly-scroll-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-top: 24px;
+  padding-bottom: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-primary) var(--glass-bg);
+}
+
+.hourly-scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.hourly-scroll-container::-webkit-scrollbar-track {
+  background: var(--glass-bg);
+  border-radius: 10px;
+}
+
+.hourly-scroll-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  border-radius: 10px;
+}
+
+.hourly-forecast-grid {
+  display: flex;
+  gap: 16px;
+  padding: 4px;
+  min-width: min-content;
+}
+
+.hourly-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border-radius: 20px;
+  padding: 24px 20px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hourly-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.hourly-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-primary);
+}
+
+.hourly-card:hover::before {
+  opacity: 1;
+}
+
+.hourly-time {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hourly-icon {
+  font-size: 2.5rem;
+  margin: 8px 0;
+  animation: iconBounce 2s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hourly-temp {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.hourly-condition {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-align: center;
+}
+
+.hourly-details {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-border);
+  width: 100%;
+  justify-content: space-around;
+}
+
+.hourly-detail {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hourly-card {
+    min-width: 120px;
+    padding: 20px 16px;
+  }
+
+  .hourly-icon {
+    font-size: 2rem;
+  }
+
+  .hourly-temp {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hourly-card {
+    min-width: 110px;
+    padding: 18px 14px;
+  }
+
+  .hourly-details {
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+}
